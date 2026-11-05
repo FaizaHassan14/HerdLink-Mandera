@@ -1,0 +1,117 @@
+/* House style — main #8C3B1A ground #FAF3E6 ink #2A211A accent #2F7F78
+   headings: Georgia, serif body: Trebuchet MS, sans-serif */
+
+/* 1 · house style */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Trebuchet MS", sans-serif;
+  background: #FAF3E6;
+  color: #2A211A;
+  line-height: 1.6;
+}
+
+h1, h2, h3, h4 { font-family: Georgia, serif; line-height: 1.25; }
+a { color: #8C3B1A; }
+img, input, select, textarea { max-width: 100%; }
+
+header { background: #8C3B1A; color: #FAF3E6; padding: 1.5rem 1rem; }
+header h1 { margin: 0 0 0.25rem; }
+header p { margin: 0; }
+
+nav { background: #2A211A; position: sticky; top: 0; }
+footer { background: #8C3B1A; color: #FAF3E6; padding: 1rem; text-align: center; }
+footer p { margin: 0; }
+
+/* 2 · layout */
+body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18rem;
+  grid-template-areas:
+    "header header"
+    "nav    nav"
+    "main   aside"
+    "footer footer";
+}
+header { grid-area: header; }
+nav    { grid-area: nav; }
+main   { grid-area: main; padding: 1rem 1.5rem; }
+aside  {
+  grid-area: aside;
+  margin: 1rem 1rem 1rem 0;
+  padding: 1rem;
+  background: #FFFFFF;
+  border-top: 4px solid #2F7F78;
+}
+footer { grid-area: footer; }
+
+nav ul {
+  display: flex;
+  flex-direction: row;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+nav a {
+  display: block;
+  padding: 0.75rem 1rem;
+  color: #FAF3E6;
+  text-decoration: none;
+}
+nav a:hover, nav a[aria-current="page"] { background: #8C3B1A; }
+
+.table-scroll { overflow-x: auto; }
+
+/* 4 · livestock.html */
+.cards { display: flex; flex-wrap: wrap; gap: 1rem; }
+.card {
+  flex: 1 1 12rem;
+  background: #FFFFFF;
+  padding: 1rem;
+  border: 1px solid #8C3B1A;
+  border-top: 4px solid #2F7F78;
+}
+.card h4 { margin-top: 0; color: #8C3B1A; }
+
+table { border-collapse: collapse; width: 100%; min-width: 30rem; background: #FFFFFF; }
+th, td { border: 1px solid #8C3B1A; padding: 0.5rem 0.75rem; text-align: left; }
+th { background: #8C3B1A; color: #FAF3E6; }
+
+/* 6 · contact.html */
+.contact-form { max-width: 36rem; }
+.contact-form label { display: block; font-weight: bold; margin-bottom: 0.25rem; }
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  width: 100%;
+  padding: 0.5rem;
+  font: inherit;
+  color: #2A211A;
+  background: #FFFFFF;
+  border: 1px solid #8C3B1A;
+}
+.contact-form button {
+  padding: 0.6rem 1.25rem;
+  font: inherit;
+  color: #FAF3E6;
+  background: #8C3B1A;
+  border: 0;
+  cursor: pointer;
+}
+.contact-form button:hover { background: #2F7F78; }
+
+/* 5 · phone — keep this last */
+@media (max-width: 700px) {
+  body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "header"
+      "nav"
+      "main"
+      "aside"
+      "footer";
+  }
+  aside { margin: 0 1rem 1rem; }
+  nav ul { flex-wrap: wrap; }
+}
