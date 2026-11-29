@@ -1,14 +1,8 @@
-// HerdLink Mandera — js/main.js, linked from every page.
-// Four behaviours, each answering a user event:
-//   1. Live search filter on the list tables.
-//   2. Live field validation as the user types.
-//   3. Herd value calculator (animals x price) as numbers change.
-//   4. Show / hide the "How it works" section on the home page.
-//   (Plus a confirm step before a delete form is submitted.)
+// main.js - search, check fields as you type, herd calculator, show/hide
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    // 1. Live search filter — one search box filters its table as you type.
+    // search - filter the table as you type
     var searchInputs = document.querySelectorAll('.search-input');
     searchInputs.forEach(function (input) {
         input.addEventListener('input', function () {
@@ -27,9 +21,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 2. Live field validation as the user types.
-    // Fields carry data-validate="required|phone|email|tag|positive" and
-    // the message is written into the .error span beside the field.
+    // check fields as you type
     function checkField(field) {
         var rule = field.getAttribute('data-validate');
         var errorEl = field.parentElement.querySelector('.error');
@@ -61,7 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
         field.addEventListener('blur', function () { checkField(field); });
     });
 
-    // Stop a form submitting if its live checks fail (server still re-checks).
+    // stop the form if something is wrong
     document.querySelectorAll('form').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             var ok = true;
@@ -72,7 +64,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // 3. Herd value calculator — total updates as the numbers change.
+    // herd calculator - total changes as you type
     var calcCount = document.getElementById('calc-count');
     var calcPrice = document.getElementById('calc-price');
     var calcTotal = document.getElementById('calc-total');
@@ -91,7 +83,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (calcPrice) { calcPrice.addEventListener('input', updateCalc); }
     updateCalc();
 
-    // 4. Show / hide the "How it works" section on the home page.
+    // show / hide how it works
     var toggleBtn = document.getElementById('toggle-how');
     var howSection = document.getElementById('how-it-works');
     if (toggleBtn && howSection) {
@@ -101,7 +93,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    // Confirm before a delete form is submitted.
+    // ask before deleting
     document.querySelectorAll('.delete-form').forEach(function (form) {
         form.addEventListener('submit', function (event) {
             if (!window.confirm('Delete this record? This cannot be undone.')) {
