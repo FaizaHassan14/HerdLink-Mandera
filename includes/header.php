@@ -1,6 +1,5 @@
 <?php
-// HerdLink Mandera — shared header, used by every page.
-// Each page sets $page_title before including this file.
+// header used by all pages
 if (!isset($page_title)) {
     $page_title = 'HerdLink Mandera';
 }
