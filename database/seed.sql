@@ -1,8 +1,7 @@
--- HerdLink Mandera — database/seed.sql
--- Load AFTER database/schema.sql. Fresh XAMPP, MySQL root, no password.
+-- seed data - import this after the schema
 USE herdlink;
 
--- 6 herders from Mandera County.
+-- herders
 INSERT INTO herders (herder_id, full_name, phone, village, sub_county) VALUES
 (1, 'Ahmed Mohamed Hassan', '0712345678', 'Mandera Town', 'Mandera East'),
 (2, 'Fatuma Ali Noor', '0722345678', 'El Wak', 'Mandera South'),
@@ -11,7 +10,7 @@ INSERT INTO herders (herder_id, full_name, phone, village, sub_county) VALUES
 (5, 'Mohamed Osman Bare', '0755678901', 'Banisa', 'Banisa'),
 (6, 'Halima Hassan Gedi', '0766789012', 'Lafey', 'Lafey');
 
--- 6 grazing routes.
+-- grazing routes
 INSERT INTO grazing_routes (route_id, route_name, start_point, end_point, distance_km, water_points) VALUES
 (1, 'Dawa River Route', 'Mandera Town', 'Rhamu', 85.50, 4),
 (2, 'El Wak Pasture Trail', 'El Wak', 'Wargadud', 42.00, 3),
@@ -20,7 +19,7 @@ INSERT INTO grazing_routes (route_id, route_name, start_point, end_point, distan
 (5, 'Rhamu River Route', 'Rhamu', 'Mandera Town', 85.50, 4),
 (6, 'Shimbir Fatuma Route', 'Mandera Town', 'El Wak', 110.75, 5);
 
--- 14 animals: camels, cattle, goats and sheep.
+-- animals
 INSERT INTO animals (animal_id, herder_id, tag_no, species, breed, age_years, sex, health_status, value_kes) VALUES
 (1, 1, 'HL-001', 'Camel', 'Somali Camel', 6, 'Female', 'Healthy', 120000),
 (2, 1, 'HL-002', 'Camel', 'Somali Camel', 4, 'Male', 'Healthy', 95000),
