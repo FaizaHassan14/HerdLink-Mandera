@@ -1,27 +1,27 @@
 <?php
-// HerdLink Mandera — home page. Stats are read live from the database.
+// home page
 require_once 'includes/db.php';
 $page_title = 'Home';
 
-// Count herders.
+// how many herders
 $stmt = $conn->prepare('SELECT COUNT(*) AS total FROM herders');
 $stmt->execute();
 $herder_count = (int) $stmt->get_result()->fetch_assoc()['total'];
 $stmt->close();
 
-// Count animals.
+// how many animals
 $stmt = $conn->prepare('SELECT COUNT(*) AS total FROM animals');
 $stmt->execute();
 $animal_count = (int) $stmt->get_result()->fetch_assoc()['total'];
 $stmt->close();
 
-// Count grazing routes.
+// how many routes
 $stmt = $conn->prepare('SELECT COUNT(*) AS total FROM grazing_routes');
 $stmt->execute();
 $route_count = (int) $stmt->get_result()->fetch_assoc()['total'];
 $stmt->close();
 
-// Total value of all animals.
+// total value of the animals
 $stmt = $conn->prepare('SELECT COALESCE(SUM(value_kes), 0) AS total FROM animals');
 $stmt->execute();
 $herd_value = (int) $stmt->get_result()->fetch_assoc()['total'];

@@ -1,7 +1,5 @@
 <?php
-// HerdLink Mandera — Animals CRUD. Owned by Faiza Hassan Aden.
-// List from the database, add, edit and delete — every query prepared,
-// every field re-checked on the server, error shown beside the field.
+// Animals page - my part. Add, edit and delete animals here.
 require_once 'includes/db.php';
 $page_title = 'Animals';
 
@@ -19,7 +17,7 @@ $species_list = ['Camel', 'Cattle', 'Goat', 'Sheep'];
 $sex_list = ['Female', 'Male'];
 $health_list = ['Healthy', 'Sick', 'Under treatment', 'Quarantined'];
 
-// --- Delete: step 1, show the confirm panel (GET ?delete=id) ---
+// delete - first show the are you sure box
 if (isset($_GET['delete'])) {
     $delete_id = (int) $_GET['delete'];
     $stmt = $conn->prepare('SELECT animal_id, tag_no, species FROM animals WHERE animal_id = ?');
@@ -29,7 +27,7 @@ if (isset($_GET['delete'])) {
     $stmt->close();
 }
 
-// --- Delete: step 2, confirmed by POST ---
+// delete - only if they clicked yes
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
     $delete_id = (int) $_POST['animal_id'];
     $stmt = $conn->prepare('DELETE FROM animals WHERE animal_id = ?');
@@ -40,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
     exit;
 }
 
-// --- Edit: prefill the form (GET ?edit=id) ---
+// edit - fill the form with that animal
 if (isset($_GET['edit'])) {
     $edit_id = (int) $_GET['edit'];
     $stmt = $conn->prepare('SELECT herder_id, tag_no, species, breed, age_years, sex, health_status, value_kes FROM animals WHERE animal_id = ?');
@@ -56,7 +54,7 @@ if (isset($_GET['edit'])) {
     }
 }
 
-// --- Add / Update: POST ---
+// save the form - add new or update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_animal'])) {
     $editing = !empty($_POST['animal_id']);
     $edit_id = $editing ? (int) $_POST['animal_id'] : 0;
@@ -69,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_animal'])) {
     $values['health_status'] = trim($_POST['health_status'] ?? '');
     $values['value_kes'] = trim($_POST['value_kes'] ?? '');
 
-    // Server-side checks, one message per field.
+    // check everything again here, before saving
     if ($values['herder_id'] === '' || !ctype_digit($values['herder_id'])) {
         $errors['herder_id'] = 'Choose the herder who owns this animal.';
     }
@@ -97,7 +95,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_animal'])) {
         $errors['value_kes'] = 'Value must be a whole number of shillings greater than 0.';
     }
 
-    // Tag number must be unique (on edit, ignore this animal itself).
+    // tag number cannot be used twice
     if (empty($errors['tag_no'])) {
         $stmt = $conn->prepare('SELECT animal_id FROM animals WHERE tag_no = ? AND animal_id <> ?');
         $stmt->bind_param('si', $values['tag_no'], $edit_id);
@@ -134,7 +132,7 @@ if (isset($_GET['added'])) { $success = 'Animal added.'; }
 if (isset($_GET['updated'])) { $success = 'Animal updated.'; }
 if (isset($_GET['deleted'])) { $success = 'Animal deleted.'; }
 
-// Herders for the owner dropdown.
+// herders for the dropdown
 $herders = [];
 $stmt = $conn->prepare('SELECT herder_id, full_name FROM herders ORDER BY full_name');
 $stmt->execute();
@@ -142,7 +140,7 @@ $result = $stmt->get_result();
 while ($row = $result->fetch_assoc()) { $herders[] = $row; }
 $stmt->close();
 
-// The list: animals joined to their herder (foreign key).
+// list all animals with their herder
 $animals = [];
 $stmt = $conn->prepare('SELECT a.animal_id, a.tag_no, a.species, a.breed, a.age_years, a.sex, a.health_status, a.value_kes, h.full_name AS herder_name FROM animals a JOIN herders h ON a.herder_id = h.herder_id ORDER BY a.animal_id');
 $stmt->execute();

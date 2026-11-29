@@ -1,6 +1,5 @@
 <?php
-// HerdLink Mandera — contact page. Simple form, no database needed.
-// Fields are checked live in js/main.js and again here on the server.
+// contact page - just a form, no database
 $page_title = 'Contact';
 
 $errors = [];

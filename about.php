@@ -1,5 +1,5 @@
 <?php
-// HerdLink Mandera — about page. No database needed.
+// about page
 $page_title = 'About';
 require 'includes/header.php';
 ?>

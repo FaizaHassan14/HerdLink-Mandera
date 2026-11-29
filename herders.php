@@ -1,7 +1,5 @@
 <?php
-// HerdLink Mandera — Herders CRUD. Owned by Samra Hussein (Samii89823).
-// List from the database, add, edit and delete — every query prepared,
-// every field re-checked on the server, error shown beside the field.
+// Herders page - Samra's part. Add, edit and delete herders here.
 require_once 'includes/db.php';
 $page_title = 'Herders';
 
@@ -14,7 +12,7 @@ $confirm_delete = null;
 
 $sub_counties = ['Mandera East', 'Mandera North', 'Mandera South', 'Mandera West', 'Banisa', 'Lafey'];
 
-// --- Delete: step 1, show the confirm panel (GET ?delete=id) ---
+// delete - first show the are you sure box
 if (isset($_GET['delete'])) {
     $delete_id = (int) $_GET['delete'];
     $stmt = $conn->prepare('SELECT herder_id, full_name FROM herders WHERE herder_id = ?');
@@ -24,7 +22,7 @@ if (isset($_GET['delete'])) {
     $stmt->close();
 }
 
-// --- Delete: step 2, confirmed by POST ---
+// delete - only if they clicked yes
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
     $delete_id = (int) $_POST['herder_id'];
     $stmt = $conn->prepare('DELETE FROM herders WHERE herder_id = ?');
@@ -35,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
     exit;
 }
 
-// --- Edit: prefill the form (GET ?edit=id) ---
+// edit - fill the form with that herder
 if (isset($_GET['edit'])) {
     $edit_id = (int) $_GET['edit'];
     $stmt = $conn->prepare('SELECT full_name, phone, village, sub_county FROM herders WHERE herder_id = ?');
@@ -51,7 +49,7 @@ if (isset($_GET['edit'])) {
     }
 }
 
-// --- Add / Update: POST ---
+// save the form - add new or update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_herder'])) {
     $editing = !empty($_POST['herder_id']);
     $edit_id = $editing ? (int) $_POST['herder_id'] : 0;
@@ -99,7 +97,7 @@ if (isset($_GET['added'])) { $success = 'Herder added.'; }
 if (isset($_GET['updated'])) { $success = 'Herder updated.'; }
 if (isset($_GET['deleted'])) { $success = 'Herder deleted.'; }
 
-// The list: herders with how many animals each one owns.
+// list herders and how many animals each one has
 $herders = [];
 $stmt = $conn->prepare('SELECT h.herder_id, h.full_name, h.phone, h.village, h.sub_county, COUNT(a.animal_id) AS animal_count FROM herders h LEFT JOIN animals a ON a.herder_id = h.herder_id GROUP BY h.herder_id, h.full_name, h.phone, h.village, h.sub_county ORDER BY h.full_name');
 $stmt->execute();

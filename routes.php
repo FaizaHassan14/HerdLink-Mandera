@@ -1,7 +1,5 @@
 <?php
-// HerdLink Mandera — Grazing Routes CRUD. Owned by Samra Hussein (Samii89823).
-// List from the database, add, edit and delete — every query prepared,
-// every field re-checked on the server, error shown beside the field.
+// Grazing routes page - Samra's part. Add, edit and delete routes here.
 require_once 'includes/db.php';
 $page_title = 'Grazing Routes';
 
@@ -12,7 +10,7 @@ $editing = false;
 $edit_id = 0;
 $confirm_delete = null;
 
-// --- Delete: step 1, show the confirm panel (GET ?delete=id) ---
+// delete - first show the are you sure box
 if (isset($_GET['delete'])) {
     $delete_id = (int) $_GET['delete'];
     $stmt = $conn->prepare('SELECT route_id, route_name FROM grazing_routes WHERE route_id = ?');
@@ -22,7 +20,7 @@ if (isset($_GET['delete'])) {
     $stmt->close();
 }
 
-// --- Delete: step 2, confirmed by POST ---
+// delete - only if they clicked yes
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
     $delete_id = (int) $_POST['route_id'];
     $stmt = $conn->prepare('DELETE FROM grazing_routes WHERE route_id = ?');
@@ -33,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['confirm_delete'])) {
     exit;
 }
 
-// --- Edit: prefill the form (GET ?edit=id) ---
+// edit - fill the form with that route
 if (isset($_GET['edit'])) {
     $edit_id = (int) $_GET['edit'];
     $stmt = $conn->prepare('SELECT route_name, start_point, end_point, distance_km, water_points FROM grazing_routes WHERE route_id = ?');
@@ -49,7 +47,7 @@ if (isset($_GET['edit'])) {
     }
 }
 
-// --- Add / Update: POST ---
+// save the form - add new or update
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['save_route'])) {
     $editing = !empty($_POST['route_id']);
     $edit_id = $editing ? (int) $_POST['route_id'] : 0;
@@ -100,7 +98,7 @@ if (isset($_GET['added'])) { $success = 'Route added.'; }
 if (isset($_GET['updated'])) { $success = 'Route updated.'; }
 if (isset($_GET['deleted'])) { $success = 'Route deleted.'; }
 
-// The list.
+// list all routes
 $routes = [];
 $stmt = $conn->prepare('SELECT route_id, route_name, start_point, end_point, distance_km, water_points FROM grazing_routes ORDER BY route_name');
 $stmt->execute();
